@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 import './globals.css'
 import PostHogProvider from '@/components/PostHogProvider'
+import CartProvider from '@/components/CartProvider'
 import { BRAND, SEO, WHATSAPP } from '@/lib/constants'
 
 const inter = Inter({ subsets: ['latin'], display: 'swap' })
@@ -73,7 +74,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaOrg) }} />
       </head>
       <body className={inter.className}>
-        <PostHogProvider>{children}</PostHogProvider>
+        <PostHogProvider>
+          <CartProvider>{children}</CartProvider>
+        </PostHogProvider>
 
         {/* ── Floating WhatsApp CTA — visible on every page ── */}
         <a
